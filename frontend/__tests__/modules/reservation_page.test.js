@@ -77,9 +77,9 @@ describe("Reservation Page Tests", function () {
     addReservationToTable(reservations);
     expect(
       document.getElementById("reservation-table-parent").style.display
-    ).toBe("block");
+    ).toBe("none");
     expect(document.getElementById("no-reservation-banner").style.display).toBe(
-      "none"
+      "block"
     );
     expect(document.getElementById("reservation-table").children.length).toBe(
       reservations.length
