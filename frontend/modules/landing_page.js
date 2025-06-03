@@ -1,6 +1,7 @@
 import config from "../conf/index.js";
 
 async function init() {
+  console.log('init')
   //Fetches list of all cities along with their images and description
   let cities = await fetchCities();
 
