@@ -4,7 +4,13 @@ import config from "../conf/index.js";
 async function fetchReservations() {
   // TODO: MODULE_RESERVATIONS
   // 1. Fetch Reservations by invoking the REST API and return them
-
+  try{
+    const res = await fetch( config.backendEndpoint +'/reservations')
+    const data = await res.json();
+    return data;
+  }catch(e){
+    return null;
+  }
 
   // Place holder for functionality to work in the Stubs
   return null;
@@ -16,6 +22,14 @@ function addReservationToTable(reservations) {
   // 1. Add the Reservations to the HTML DOM so that they show up in the table
 
   //Conditionally render the no-reservation-banner and reservation-table-parent
+   console.log('>', reservetions)
+   if(reservations.length){
+    document.getElementById('no-reservetion-banner').style.display = 'none';
+    document.getElementById('reservation-table-parent').style.display = 'block';
+   }else{
+    document.getElementById('no-reservetion-banner').style.display = 'block';
+    document.getElementById('reservation-table-parent').style.display = 'none';
+   }
 
   /*
     Iterating over reservations, adding it to table (into div with class "reservation-table") and link it correctly to respective adventure
@@ -25,7 +39,28 @@ function addReservationToTable(reservations) {
     1. The date of adventure booking should appear in the format D/MM/YYYY (en-IN format) Example:  4/11/2020 denotes 4th November, 2020
     2. The booking time should appear in a format like 4 November 2020, 9:32:31 pm
   */
-
+  reservations.forEach(({ id,adventures, adventureName, name, date,time,}) =>{
+  const row = document.createElement('tr');
+  row.innerHTML = `<th scope="row">${adventure}</th>
+  <td>${name}</td>
+  <td>${adventureName}</td>
+  <td>${person}</td>
+  <td>${new Date(date).toLocaleDateString('en-IN')}</td>
+  <td>${price}</td>
+  <td>${new Date(time).toLocaleStringi('en -IN'),{
+    hour12: true,
+    month: 'long',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second:'numeric',
+  }}</td>
+  <td>
+      <div class="reservation-visit-button">
+        <a href="../detail/?adventure=${adventure}">Visit Adventure</a></div>
+        </td>`
+        document.getElementById('reservation-table').appendChild(row);
+})
 }
 
 export { fetchReservations, addReservationToTable };
