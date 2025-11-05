@@ -14,7 +14,7 @@ async function fetchAdventureDetails(adventureId) {
   // TODO: MODULE_ADVENTURE_DETAILS
   // 1. Fetch the details of the adventure by making an API call
   try{
-    const res = await fetch(config.backendEndpoint + `/adventures/detail?adventure=${adventureId}`)
+    const res = await fetch(`${config.backendEndpoint}/adventures/detail?adventure=${adventureId}`);
     const data=await res.json()
     return data;
   }catch(e){
